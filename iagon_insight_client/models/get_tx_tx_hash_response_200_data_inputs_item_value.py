@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.get_tx_tx_hash_response_200_data_inputs_item_value_assets import (
+        GetTxTxHashResponse200DataInputsItemValueAssets,
+    )
+
+
+T = TypeVar("T", bound="GetTxTxHashResponse200DataInputsItemValue")
+
+
+@_attrs_define
+class GetTxTxHashResponse200DataInputsItemValue:
+    """
+    Attributes:
+        lovelace (int | Unset): An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64.
+        assets (GetTxTxHashResponse200DataInputsItemValueAssets | Unset):
+    """
+
+    lovelace: int | Unset = UNSET
+    assets: GetTxTxHashResponse200DataInputsItemValueAssets | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        lovelace = self.lovelace
+
+        assets: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.assets, Unset):
+            assets = self.assets.to_dict()
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({})
+        if lovelace is not UNSET:
+            field_dict["lovelace"] = lovelace
+        if assets is not UNSET:
+            field_dict["assets"] = assets
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_tx_tx_hash_response_200_data_inputs_item_value_assets import (
+            GetTxTxHashResponse200DataInputsItemValueAssets,
+        )
+
+        d = dict(src_dict)
+        lovelace = d.pop("lovelace", UNSET)
+
+        _assets = d.pop("assets", UNSET)
+        assets: GetTxTxHashResponse200DataInputsItemValueAssets | Unset
+        if isinstance(_assets, Unset):
+            assets = UNSET
+        else:
+            assets = GetTxTxHashResponse200DataInputsItemValueAssets.from_dict(_assets)
+
+        get_tx_tx_hash_response_200_data_inputs_item_value = cls(
+            lovelace=lovelace,
+            assets=assets,
+        )
+
+        get_tx_tx_hash_response_200_data_inputs_item_value.additional_properties = d
+        return get_tx_tx_hash_response_200_data_inputs_item_value
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
