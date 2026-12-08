@@ -17509,7 +17509,7 @@
       },
       "LedgerUInt64": {
         "type": "integer",
-        "description": "An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64."
+        "description": "An unsigned ledger amount (0...2^64-1). Read as a Python int."
       },
       "ErrorResponse": {
         "type": "object",

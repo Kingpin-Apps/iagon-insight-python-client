@@ -12,11 +12,9 @@ from example responses, not written by hand, so the generated client needs
 these fixes:
 
 1. Only the native Insight API (``/v1``) is kept. The Blockfrost-compatible
-   (``/api/v0``) and Koios-compatible (``/koios/v1``) surfaces are already
-   served by SwiftBlockfrostAPI (``BlockfrostProvider.iagonInsight``) and
-   SwiftKoios (``basePath``). Their example-inferred datum schemas are also
-   deep enough to crash swift-openapi-generator, even when filtered out by
-   tag.
+   (``/api/v0``) and Koios-compatible (``/koios/v1``) surfaces are better
+   served by Blockfrost and Koios clients pointed at Iagon's hosts, and their
+   example-inferred datum schemas are too deep to generate from.
 
 2. Maps keyed by asset unit (``policy.assetName``), policy ID or metadata
    label were inferred as objects with one fixed property per key in the
@@ -24,24 +22,23 @@ these fixes:
 
 3. Free-form JSON (Plutus datums and redeemers, transaction metadata, native
    script JSON) was inferred as the one shape in the example. It points at
-   ``LedgerJSON`` instead, overridden to the exact ``LedgerJSON`` enum in
-   ``openapi-generator-config.yaml``. The datum schema alone, 21 levels deep,
-   crashes the generator (SIGBUS).
+   ``LedgerJSON`` instead, a free-form JSON schema. The inferred datum schema
+   alone is 21 levels deep.
 
 4. Properties whose example value was ``null`` have an empty schema. The ones
    with an obvious type (hashes, epochs) get a nullable type. ``extended``
    and ``spent_by`` stay free-form.
 
 5. Operation IDs lose their ``_v1`` segment (``get_v1_health`` becomes
-   ``get_health``), so the generated methods read ``getHealth()``.
+   ``get_health``), so the generated functions read ``get_health``.
 
 6. Outputs that report a ``datum_type`` also carry ``inline_datum`` (CBOR
    hex) when called with ``cbor=true``, but no example shows it. It is added
    as a nullable string wherever ``datum_type`` appears.
 
 7. ``lovelace`` and asset quantities in output values are ledger ``uint64``
-   amounts, which overflow ``Int`` above 2^63-1. They point at
-   ``LedgerUInt64``, overridden to ``Swift.UInt64``.
+   amounts, which can exceed 2^63-1. They point at one ``LedgerUInt64``
+   schema.
 
 8. Fields the examples did not show, confirmed against live responses:
    ``cost_models`` (with ``costModels=true``) on protocol parameters, as
@@ -89,7 +86,7 @@ COMPONENT_SCHEMAS = {
     },
     "LedgerUInt64": {
         "type": "integer",
-        "description": "An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64.",
+        "description": "An unsigned ledger amount (0...2^64-1). Read as a Python int.",
     },
     "ErrorResponse": {
         "type": "object",

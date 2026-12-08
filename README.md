@@ -26,7 +26,7 @@ For a ready-made PyCardano chain context, use `IagonInsightChainContext` from [p
 
 ## The spec
 
-`openapi.json` is built from Iagon's published document (`scripts/upstream-openapi.json`) by `scripts/fix-openapi.py`. It keeps only the native `/v1` API and corrects types the published document gets wrong. It is the same document [swift-iagon-insight-api](https://github.com/Kingpin-Apps/swift-iagon-insight-api) uses.
+`openapi.json` is built from Iagon's published document (`scripts/upstream-openapi.json`) by `scripts/fix-openapi.py`. It keeps only the native `/v1` API and corrects types the published document gets wrong.
 
 ```bash
 curl -sS -o scripts/upstream-openapi.json https://insight.iagon.com/docs/api/openapi.json

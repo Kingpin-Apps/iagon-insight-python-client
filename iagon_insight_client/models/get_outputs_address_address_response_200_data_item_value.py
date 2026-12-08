@@ -21,7 +21,7 @@ T = TypeVar("T", bound="GetOutputsAddressAddressResponse200DataItemValue")
 class GetOutputsAddressAddressResponse200DataItemValue:
     """
     Attributes:
-        lovelace (int | Unset): An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64.
+        lovelace (int | Unset): An unsigned ledger amount (0...2^64-1). Read as a Python int.
         assets (GetOutputsAddressAddressResponse200DataItemValueAssets | Unset):
     """
 

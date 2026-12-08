@@ -21,7 +21,7 @@ T = TypeVar("T", bound="GetTxsTxHashUtxosResponse200DataOutputsItemValue")
 class GetTxsTxHashUtxosResponse200DataOutputsItemValue:
     """
     Attributes:
-        lovelace (int | Unset): An unsigned ledger amount (0...2^64-1). Decoded as Swift.UInt64.
+        lovelace (int | Unset): An unsigned ledger amount (0...2^64-1). Read as a Python int.
         assets (GetTxsTxHashUtxosResponse200DataOutputsItemValueAssets | Unset):
     """
 
