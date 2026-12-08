@@ -44,7 +44,7 @@ def server() -> FakeInsight:
 
 
 def test_version_matches_the_package_metadata() -> None:
-    assert importlib.metadata.version("iagon-insight-client") == iagon_insight_client.__version__
+    assert importlib.metadata.version("iagon-insight-python-client") == iagon_insight_client.__version__
 
 
 @pytest.mark.parametrize("name", MODULES)

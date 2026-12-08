@@ -1,5 +1,5 @@
 package_name_override: iagon_insight_client
-project_name_override: iagon-insight-client
+project_name_override: iagon-insight-python-client
 content_type_overrides:
   '*/*': application/json
   application/cbor: application/octet-stream

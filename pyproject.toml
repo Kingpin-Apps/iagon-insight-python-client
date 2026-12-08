@@ -1,5 +1,5 @@
 [project]
-name = "iagon-insight-client"
+name = "iagon-insight-python-client"
 version = "0.1.0"
 description = "A client library for accessing the Iagon Insight API (Cardano)"
 readme = "README.md"
@@ -29,10 +29,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Kingpin-Apps/iagon-insight-client"
-Source = "https://github.com/Kingpin-Apps/iagon-insight-client"
-Issues = "https://github.com/Kingpin-Apps/iagon-insight-client/issues"
-Changelog = "https://github.com/Kingpin-Apps/iagon-insight-client/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Kingpin-Apps/iagon-insight-python-client"
+Source = "https://github.com/Kingpin-Apps/iagon-insight-python-client"
+Issues = "https://github.com/Kingpin-Apps/iagon-insight-python-client/issues"
+Changelog = "https://github.com/Kingpin-Apps/iagon-insight-python-client/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -63,6 +63,7 @@ default-groups = ["dev"]
 
 [tool.uv.build-backend]
 # The package sits at the repository root rather than under src/.
+module-name = "iagon_insight_client"
 module-root = ""
 
 [tool.pytest.ini_options]

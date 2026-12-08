@@ -476,7 +476,7 @@ wheels = [
 ]
 
 [[package]]
-name = "iagon-insight-client"
+name = "iagon-insight-python-client"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
