@@ -1,4 +1,4 @@
-# iagon-insight-client development tasks. Run `just` to list them.
+# iagon-insight-python-client development tasks. Run `just` to list them.
 
 pythons := "3.11 3.12 3.13 3.14 3.15"
 
@@ -89,3 +89,7 @@ clean:
 # Fetch a fresh upstream first with: curl -sS -o scripts/upstream-openapi.json https://insight.iagon.com/docs/api/openapi.json
 fix-spec:
     python3 scripts/fix-openapi.py scripts/upstream-openapi.json openapi.json
+
+# Run the read-only live tests against mainnet, preprod and preview, with the key from 1Password
+live-test *args:
+    op run --env-file ~/.secrets.env -- env IAGON_LIVE_TESTS=1 uv run pytest tests/test_live.py -v {{args}}

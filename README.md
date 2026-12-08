@@ -1,13 +1,13 @@
-# iagon-insight-client
+# iagon-insight-python-client
 
 A typed Python client for the [Iagon Insight](https://insight.iagon.com) native Cardano API (`/v1`), generated with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client).
 
-Iagon Insight serves **mainnet** and **preprod** only. One `iagi_` key works on both.
+Iagon Insight serves **mainnet** (`https://mainnet.insight.iagon.com`), **preprod** (`https://preprod.insight.iagon.com`) and **preview** (`https://preview.insight.iagon.com`). One `iagi_` key works on all three.
 
 ## Install
 
 ```bash
-pip install iagon-insight-client
+pip install iagon-insight-python-client
 ```
 
 ## Use
@@ -36,6 +36,14 @@ just check
 ```
 
 Review the diff after regenerating: newer generators can rename fields.
+
+## Live tests
+
+```bash
+just live-test
+```
+
+`op run` gets `IAGON_API_KEY` from 1Password for that command only. The live tests read the tip, protocol parameters, genesis and an address's UTxOs on mainnet, preprod and preview, check that a bad key gets a 401 `ErrorResponse`, and decode recent mainnet transactions, pools and governance proposals. They only read: they never submit a transaction. Without `IAGON_LIVE_TESTS=1` and a key they are skipped, so `just test` makes no network requests.
 
 ## Development
 
