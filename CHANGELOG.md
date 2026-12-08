@@ -1,1 +1,10 @@
-# Changelog
+## v0.1.0 (2026-12-08)
+
+### Feat
+
+- serve the preview network
+- generated Python client for the Iagon Insight API
+
+### Refactor
+
+- rename to iagon-insight-python-client
