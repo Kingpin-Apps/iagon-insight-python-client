@@ -90,6 +90,6 @@ clean:
 fix-spec:
     python3 scripts/fix-openapi.py scripts/upstream-openapi.json openapi.json
 
-# Run the read-only live tests against mainnet, preprod and preview, with the key from 1Password
+# Run the read-only live tests against mainnet, preprod and preview (needs IAGON_API_KEY)
 live-test *args:
-    op run --env-file ~/.secrets.env -- env IAGON_LIVE_TESTS=1 uv run pytest tests/test_live.py -v {{args}}
+    IAGON_LIVE_TESTS=1 uv run pytest tests/test_live.py -v {{args}}

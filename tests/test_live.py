@@ -1,7 +1,7 @@
 """Read-only smoke tests against the real Iagon Insight API.
 
 They run only when ``IAGON_LIVE_TESTS=1`` and ``IAGON_API_KEY`` is set, so
-``pytest`` stays offline by default. Keys come from 1Password::
+``pytest`` stays offline by default. To run them::
 
     just live-test
 

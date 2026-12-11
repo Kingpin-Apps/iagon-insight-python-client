@@ -40,10 +40,11 @@ Review the diff after regenerating: newer generators can rename fields.
 ## Live tests
 
 ```bash
+export IAGON_API_KEY=iagi_...
 just live-test
 ```
 
-`op run` gets `IAGON_API_KEY` from 1Password for that command only. The live tests read the tip, protocol parameters, genesis and an address's UTxOs on mainnet, preprod and preview, check that a bad key gets a 401 `ErrorResponse`, and decode recent mainnet transactions, pools and governance proposals. They only read: they never submit a transaction. Without `IAGON_LIVE_TESTS=1` and a key they are skipped, so `just test` makes no network requests.
+The live tests read the tip, protocol parameters, genesis and an address's UTxOs on mainnet, preprod and preview, check that a bad key gets a 401 `ErrorResponse`, and decode recent mainnet transactions, pools and governance proposals. They only read: they never submit a transaction. Without `IAGON_LIVE_TESTS=1` and a key they are skipped, so `just test` makes no network requests.
 
 ## Development
 
